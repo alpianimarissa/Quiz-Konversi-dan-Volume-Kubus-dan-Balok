@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Esai Interaktif Volume Kelas 6 SD (60 Soal)</title>
+    <!-- Tailwind CSS untuk tata letak responsif dan estetika modern bertema cerah -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Plus Jakarta Sans yang ramah dan mudah dibaca siswa SD -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS untuk merender notasi matematika dengan jelas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f9ff;
+            color: #0f172a;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in {
+            animation: fadeInAnim 0.25s ease-out;
+        }
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .iso-box {
+            filter: drop-shadow(0px 5px 8px rgba(15, 23, 42, 0.12));
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50 via-white to-amber-50/50 min-h-screen flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- HEADER CERAH, STATUS JARINGAN & NAVIGASI TAB UTAMA                 -->
+    <!-- =================================================================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b-2 border-sky-200 shadow-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
+            <!-- Identitas Kuis -->
+            <div class="flex items-center gap-3 w-full lg:w-auto">
+                <div class="bg-gradient-to-br from-amber-300 via-orange-400 to-rose-400 text-white w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm border border-amber-200 flex-shrink-0">
+                    🧊
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-sky-100 text-sky-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                            Kuis Esai Kelas 6 SD • 60 Soal
+                        </span>
+                        <span id="net-status-pill" class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200">
+                            <span id="net-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span id="net-text">Online • Tersimpan Otomatis</span>
+                        </span>
+                    </div>
+                    <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 leading-tight mt-0.5">
+                        Konversi Volume, Kubus & Balok
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Tab Kategori Soal (Tab 1: 30 Soal Konversi, Tab 2: 30 Soal Volume & Rusuk/Sisi) -->
+            <div role="tablist" aria-label="Kategori Tab Soal" class="flex w-full lg:w-auto gap-2 bg-sky-50 p-1.5 rounded-2xl border-2 border-sky-200 text-xs">
+                <button type="button" role="tab" id="tab-btn-konversi" onclick="switchCategoryTab('konversi')" class="flex-1 lg:flex-initial whitespace-nowrap px-3.5 py-2.5 rounded-xl font-extrabold transition-all bg-sky-500 text-white shadow-sm">
+                    💧 Tab 1: Konversi Volume (1–30)
+                </button>
+                <button type="button" role="tab" id="tab-btn-bangun" onclick="switchCategoryTab('bangun')" class="flex-1 lg:flex-initial whitespace-nowrap px-3.5 py-2.5 rounded-xl font-extrabold transition-all text-slate-700 hover:bg-white">
+                    📦 Tab 2: Kubus, Balok & Rusuk (31–60)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- KONTEN UTAMA                                                        -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- Ringkasan Progres & Skor Real-Time -->
+        <section aria-label="Ringkasan Kemajuan" class="bg-white rounded-3xl p-4 md:p-5 border-2 border-sky-100 shadow-sm">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-extrabold text-sky-700 uppercase">Terjawab</div>
+                    <div id="stat-answered" class="text-xl md:text-2xl font-extrabold text-slate-900 mt-0.5">0 / 60</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-extrabold text-emerald-700 uppercase">Jawaban Benar</div>
+                    <div id="stat-correct" class="text-xl md:text-2xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-extrabold text-amber-800 uppercase">Perlu Diperbaiki</div>
+                    <div id="stat-wrong" class="text-xl md:text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
+                </div>
+                <div class="bg-violet-50 border border-violet-200 rounded-2xl p-3">
+                    <div class="text-[11px] font-extrabold text-violet-700 uppercase">Nilai Sementara</div>
+                    <div id="stat-score" class="text-xl md:text-2xl font-extrabold text-violet-700 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <!-- Bar Progres -->
+            <div class="mt-4 space-y-1.5">
+                <div class="flex justify-between text-xs font-bold text-slate-600">
+                    <span id="save-indicator">💾 Jawaban tersimpan otomatis di perangkat ini (aman saat jaringan putus atau reload).</span>
+                    <span id="progress-percent">0% Selesai</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel Navigasi Nomor Soal (30 Tombol Nomor untuk Tab Aktif) -->
+        <section aria-label="Navigasi Nomor Soal" class="bg-white rounded-3xl p-4 md:p-6 border-2 border-sky-100 shadow-sm space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div>
+                    <h2 id="nav-section-title" class="text-sm md:text-base font-extrabold text-slate-900">
+                        Navigasi Soal Konversi Satuan Volume (Soal 1–30)
+                    </h2>
+                    <p id="nav-section-desc" class="text-xs text-slate-600">
+                        Klik nomor soal mana saja untuk melompat langsung. Warna hijau = Benar, merah = Perlu dicek ulang, biru muda = Belum diperiksa.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                    <span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">● Benar</span>
+                    <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">● Salah</span>
+                    <span class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">● Aktif</span>
+                </div>
+            </div>
+
+            <!-- Grid 30 Nomor Soal -->
+            <div id="number-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 lg:grid-cols-15 gap-1.5 sm:gap-2 pt-1">
+                <!-- Tombol nomor 1-30 atau 31-60 di-render oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- Kartu Soal Esai Aktif + Tombol Sebelumnya / Berikutnya -->
+        <section id="question-stage" aria-label="Area Soal Esai" class="bg-white rounded-3xl p-6 md:p-8 border-2 border-sky-200 shadow-sm space-y-6 fade-in">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </section>
+
+        <!-- Panel Rekap Hasil & Tombol Reset -->
+        <section aria-label="Rekap dan Kontrol Kuis" class="bg-gradient-to-r from-sky-50 via-white to-amber-50 rounded-3xl p-5 md:p-6 border-2 border-amber-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="space-y-1">
+                <h3 class="font-extrabold text-slate-900 text-sm md:text-base">
+                    📊 Pantau Capaian 60 Soal Esai Kamu
+                </h3>
+                <p id="summary-message" class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                    Kerjakan soal esai satu per satu atau pilih nomor soal di atas. Setiap kali kamu mengecek jawaban, status <strong>Benar</strong> atau <strong>Salah</strong> langsung muncul dan otomatis tersimpan.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto justify-end">
+                <button type="button" onclick="openReviewModal()" class="flex-1 md:flex-initial bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2.5 rounded-2xl text-xs md:text-sm shadow-sm transition-all">
+                    📋 Lihat Rekap 60 Soal
+                </button>
+                <button type="button" onclick="requestResetQuiz()" class="flex-1 md:flex-initial bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-extrabold px-4 py-2.5 rounded-2xl text-xs md:text-sm transition-all">
+                    🔄 Reset Semua Jawaban
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Konfirmasi Reset & Rekap Ringkas (Tanpa alert/confirm bawaan browser) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-sky-200 shadow-xl space-y-4 fade-in">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Judul Modal</h3>
+                <button type="button" onclick="closeCustomModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm">✕</button>
+            </div>
+            <div id="modal-body" class="text-xs md:text-sm text-slate-700 max-h-72 overflow-y-auto space-y-2">
+                <!-- Isi modal dinamis -->
+            </div>
+            <div id="modal-actions" class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <!-- Tombol modal dinamis -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t-2 border-sky-100 py-4 text-center text-xs text-slate-500 font-medium">
+        Kuis Esai Interaktif Matematika Kelas 6 SD • Konversi Satuan Volume, Kubus, Balok & Panjang Rusuk/Sisi
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- BANK 60 SOAL ESAI & LOGIKA APLIKASI                                 -->
+    <!-- =================================================================== -->
+    <script>
+        /**
+         * Kunci penyimpanan lokal agar progres tetap aman saat jaringan terputus atau halaman di-reload.
+         */
+        const STORAGE_KEY = 'kuis_esai_volume_kls6_v1';
+
+        /**
+         * Bank 60 Soal Esai:
+         * - Soal 1 s.d. 30  : Kategori 'konversi' (soal langsung & soal cerita konversi volume cair, padat, serta jembatan penghubung).
+         * - Soal 31 s.d. 60 : Kategori 'bangun' (menentukan volume kubus & balok dari kubus satuan / rumus, soal cerita penerapan, serta menentukan panjang rusuk/sisi).
+         */
+        const QUESTIONS = [
+            // ===============================================================
+            // BAGIAN 1: KONVERSI SATUAN VOLUME (SOAL 1 - 30)
+            // ===============================================================
+            {
+                id: 1, category: 'konversi', subtag: 'Konversi Cair • Soal Langsung',
+                prompt: 'Ubahlah $4\\text{ Liter}$ menjadi satuan $\\text{ml}$!',
+                unit: 'ml', answer: 4000,
+                hint: 'Dari $\\text{l}$ ke $\\text{ml}$ turun $3$ tangga (tiap turun $1$ tangga cairan dikali $10$, jadi dikali $1.000$).',
+                explanation: '$4\\text{ Liter} = 4 \\times 1.000\\text{ ml} = 4.000\\text{ ml}$.'
+            },
+            {
+                id: 2, category: 'konversi', subtag: 'Konversi Cair • Soal Langsung',
+                prompt: 'Berapakah hasil dari $7.000\\text{ ml}$ jika diubah menjadi $\\text{Liter}$?',
+                unit: 'Liter', answer: 7,
+                hint: 'Dari $\\text{ml}$ ke $\\text{l}$ naik $3$ tangga (dibagi $1.000$).',
+                explanation: '$7.000\\text{ ml} = 7.000 \\div 1.000\\text{ Liter} = 7\\text{ Liter}$.'
+            },
+            {
+                id: 3, category: 'konversi', subtag: 'Konversi Cair • Soal Langsung',
+                prompt: 'Ubahlah $2,5\\text{ Liter}$ menjadi $\\text{ml}$!',
+                unit: 'ml', answer: 2500,
+                hint: 'Kalikan $2,5$ dengan $1.000$ (geser koma ke kanan $3$ langkah).',
+                explanation: '$2,5\\text{ Liter} = 2,5 \\times 1.000\\text{ ml} = 2.500\\text{ ml}$.'
+            },
+            {
+                id: 4, category: 'konversi', subtag: 'Konversi Cair • Soal Langsung',
+                prompt: 'Isilah titik-titik berikut: $6\\text{ hl} = \\dots\\text{ Liter}$',
+                unit: 'Liter', answer: 600,
+                hint: 'Dari $\\text{hl}$ ke $\\text{l}$ turun $2$ tangga ($\\text{hl} \\rightarrow \\text{dal} \\rightarrow \\text{l}$), sehingga dikali $100$.',
+                explanation: '$6\\text{ hl} = 6 \\times 100\\text{ Liter} = 600\\text{ Liter}$.'
+            },
+            {
+                id: 5, category: 'konversi', subtag: 'Konversi Cair • Soal Langsung',
+                prompt: 'Ubahlah $350\\text{ dl}$ menjadi $\\text{Liter}$!',
+                unit: 'Liter', answer: 35,
+                hint: 'Dari $\\text{dl}$ ke $\\text{l}$ naik $1$ tangga satuan cair, artinya dibagi $10$.',
+                explanation: '$350\\text{ dl} = 350 \\div 10\\text{ Liter} = 35\\text{ Liter}$.'
+            },
+            {
+                id: 6, category: 'konversi', subtag: 'Konversi Padat • Soal Langsung',
+                prompt: 'Ubahlah $3\\text{ m}^3$ menjadi $\\text{dm}^3$!',
+                unit: 'dm³', answer: 3000,
+                hint: 'Satuan kubik turun $1$ tangga ($\\text{m}^3 \\rightarrow \\text{dm}^3$) dikali $1.000$.',
+                explanation: '$3\\text{ m}^3 = 3 \\times 1.000\\text{ dm}^3 = 3.000\\text{ dm}^3$.'
+            },
+            {
+                id: 7, category: 'konversi', subtag: 'Konversi Padat • Soal Langsung',
+                prompt: 'Berapakah $9.000\\text{ cm}^3$ jika diubah menjadi $\\text{dm}^3$?',
+                unit: 'dm³', answer: 9,
+                hint: 'Dari $\\text{cm}^3$ ke $\\text{dm}^3$ naik $1$ tangga kubik, maka dibagi $1.000$.',
+                explanation: '$9.000\\text{ cm}^3 = 9.000 \\div 1.000\\text{ dm}^3 = 9\\text{ dm}^3$.'
+            },
+            {
+                id: 8, category: 'konversi', subtag: 'Konversi Padat • Soal Langsung',
+                prompt: 'Ubahlah $5\\text{ dm}^3$ menjadi $\\text{cm}^3$!',
+                unit: 'cm³', answer: 5000,
+                hint: 'Turun $1$ tangga satuan kubik ($\\text{dm}^3 \\rightarrow \\text{cm}^3$) berarti dikali $1.000$.',
+                explanation: '$5\\text{ dm}^3 = 5 \\times 1.000\\text{ cm}^3 = 5.000\\text{ cm}^3$.'
+            },
+            {
+                id: 9, category: 'konversi', subtag: 'Konversi Padat • Soal Langsung',
+                prompt: 'Berapakah $4.500\\text{ dm}^3$ jika dinyatakan dalam $\\text{m}^3$?',
+                unit: 'm³', answer: 4.5,
+                hint: 'Naik $1$ tangga kubik ($\\text{dm}^3 \\rightarrow \\text{m}^3$) dibagi $1.000$.',
+                explanation: '$4.500\\text{ dm}^3 = 4.500 \\div 1.000\\text{ m}^3 = 4,5\\text{ m}^3$.'
+            },
+            {
+                id: 10, category: 'konversi', subtag: 'Konversi Padat • Soal Langsung',
+                prompt: 'Ubahlah $2\\text{ m}^3$ menjadi $\\text{cm}^3$!',
+                unit: 'cm³', answer: 2000000,
+                hint: 'Dari $\\text{m}^3$ ke $\\text{cm}^3$ turun $2$ tangga ($\\text{dm}^3$ lalu $\\text{cm}^3$), jadi dikali $1.000.000$.',
+                explanation: '$2\\text{ m}^3 = 2 \\times 1.000.000\\text{ cm}^3 = 2.000.000\\text{ cm}^3$.'
+            },
+            {
+                id: 11, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Langsung',
+                prompt: 'Ubahlah $6\\text{ dm}^3$ menjadi $\\text{Liter}$!',
+                unit: 'Liter', answer: 6,
+                hint: 'Ingat jembatan utama: $1\\text{ dm}^3 = 1\\text{ Liter}$.',
+                explanation: '$6\\text{ dm}^3 = 6\\text{ Liter}$ karena $1\\text{ dm}^3 = 1\\text{ Liter}$.'
+            },
+            {
+                id: 12, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Langsung',
+                prompt: 'Ubahlah $850\\text{ cm}^3$ menjadi $\\text{ml}$!',
+                unit: 'ml', answer: 850,
+                hint: 'Ingat jembatan kecil: $1\\text{ cm}^3 = 1\\text{ ml} = 1\\text{ cc}$.',
+                explanation: '$850\\text{ cm}^3 = 850\\text{ ml}$ karena $1\\text{ cm}^3 = 1\\text{ ml}$.'
+            },
+            {
+                id: 13, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Langsung',
+                prompt: 'Berapakah $4\\text{ m}^3$ jika diubah menjadi $\\text{Liter}$?',
+                unit: 'Liter', answer: 4000,
+                hint: '$1\\text{ m}^3 = 1.000\\text{ dm}^3 = 1.000\\text{ Liter}$.',
+                explanation: '$4\\text{ m}^3 = 4 \\times 1.000\\text{ Liter} = 4.000\\text{ Liter}$.'
+            },
+            {
+                id: 14, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Langsung',
+                prompt: 'Ubahlah $12.000\\text{ ml}$ menjadi $\\text{dm}^3$!',
+                unit: 'dm³', answer: 12,
+                hint: '$12.000\\text{ ml} = 12\\text{ Liter}$, dan $1\\text{ Liter} = 1\\text{ dm}^3$.',
+                explanation: '$12.000\\text{ ml} = 12\\text{ Liter} = 12\\text{ dm}^3$.'
+            },
+            {
+                id: 15, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Langsung',
+                prompt: 'Berapakah $3\\text{ Liter}$ jika diubah menjadi $\\text{cm}^3$?',
+                unit: 'cm³', answer: 3000,
+                hint: '$3\\text{ Liter} = 3.000\\text{ ml}$, dan $1\\text{ ml} = 1\\text{ cm}^3$.',
+                explanation: '$3\\text{ Liter} = 3.000\\text{ ml} = 3.000\\text{ cm}^3$.'
+            },
+            {
+                id: 16, category: 'konversi', subtag: 'Operasi Campuran • Soal Langsung',
+                prompt: 'Hitunglah: $2\\text{ m}^3 + 400\\text{ dm}^3 = \\dots\\text{ Liter}$',
+                unit: 'Liter', answer: 2400,
+                hint: '$2\\text{ m}^3 = 2.000\\text{ Liter}$ dan $400\\text{ dm}^3 = 400\\text{ Liter}$. Lalu jumlahkan!',
+                explanation: '$2.000\\text{ Liter} + 400\\text{ Liter} = 2.400\\text{ Liter}$.'
+            },
+            {
+                id: 17, category: 'konversi', subtag: 'Operasi Campuran • Soal Langsung',
+                prompt: 'Hitunglah: $5\\text{ Liter} - 1.500\\text{ ml} = \\dots\\text{ ml}$',
+                unit: 'ml', answer: 3500,
+                hint: 'Ubah $5\\text{ Liter}$ menjadi $5.000\\text{ ml}$, lalu kurangkan dengan $1.500\\text{ ml}$.',
+                explanation: '$5.000\\text{ ml} - 1.500\\text{ ml} = 3.500\\text{ ml}$.'
+            },
+            {
+                id: 18, category: 'konversi', subtag: 'Operasi Campuran • Soal Langsung',
+                prompt: 'Hitunglah: $3.000\\text{ cm}^3 + 2\\text{ Liter} = \\dots\\text{ Liter}$',
+                unit: 'Liter', answer: 5,
+                hint: '$3.000\\text{ cm}^3 = 3.000\\text{ ml} = 3\\text{ Liter}$. Jumlahkan dengan $2\\text{ Liter}$.',
+                explanation: '$3\\text{ Liter} + 2\\text{ Liter} = 5\\text{ Liter}$.'
+            },
+            {
+                id: 19, category: 'konversi', subtag: 'Operasi Campuran • Soal Langsung',
+                prompt: 'Hitunglah: $6.000\\text{ dm}^3 - 2\\text{ m}^3 = \\dots\\text{ m}^3$',
+                unit: 'm³', answer: 4,
+                hint: 'Ubah $6.000\\text{ dm}^3$ ke $\\text{m}^3$ ($6.000 \\div 1.000 = 6\\text{ m}^3$), lalu kurangi $2\\text{ m}^3$.',
+                explanation: '$6\\text{ m}^3 - 2\\text{ m}^3 = 4\\text{ m}^3$.'
+            },
+            {
+                id: 20, category: 'konversi', subtag: 'Operasi Campuran • Soal Langsung',
+                prompt: 'Hitunglah: $1,5\\text{ kl} + 500\\text{ Liter} = \\dots\\text{ Liter}$',
+                unit: 'Liter', answer: 2000,
+                hint: '$1\\text{ kl} = 1.000\\text{ Liter}$, maka $1,5\\text{ kl} = 1.500\\text{ Liter}$. Tambahkan $500\\text{ Liter}$.',
+                explanation: '$1.500\\text{ Liter} + 500\\text{ Liter} = 2.000\\text{ Liter}$.'
+            },
+            {
+                id: 21, category: 'konversi', subtag: 'Konversi Cair • Soal Cerita',
+                prompt: 'Ibu membeli $4\\text{ Liter}$ minyak goreng. Minyak tersebut dipakai menggoreng sebanyak $1.200\\text{ ml}$. Berapa $\\text{ml}$ sisa minyak goreng ibu?',
+                unit: 'ml', answer: 2800,
+                hint: 'Ubah $4\\text{ Liter}$ ke $\\text{ml}$ ($4.000\\text{ ml}$), lalu kurangi $1.200\\text{ ml}$.',
+                explanation: '$4.000\\text{ ml} - 1.200\\text{ ml} = 2.800\\text{ ml}$.'
+            },
+            {
+                id: 22, category: 'konversi', subtag: 'Konversi Cair • Soal Cerita',
+                prompt: 'Sebuah termos berisi $3\\text{ Liter}$ air teh. Air teh itu dituang ke beberapa cangkir berkapasitas $250\\text{ ml}$ tiap cangkir hingga habis. Berapa cangkir yang terisi?',
+                unit: 'cangkir', answer: 12,
+                hint: '$3\\text{ Liter} = 3.000\\text{ ml}$. Lalu bagi $3.000\\text{ ml}$ dengan $250\\text{ ml}$.',
+                explanation: '$3.000 \\div 250 = 12\\text{ cangkir}$.'
+            },
+            {
+                id: 23, category: 'konversi', subtag: 'Konversi Cair • Soal Cerita',
+                prompt: 'Pagi hari sebuah tangki kecil berisi $150\\text{ Liter}$ air. Sore hari ditambah lagi $25\\text{ dal}$ air. Berapa $\\text{Liter}$ volume air di tangki sekarang?',
+                unit: 'Liter', answer: 400,
+                hint: '$1\\text{ dal} = 10\\text{ Liter}$, jadi $25\\text{ dal} = 250\\text{ Liter}$. Jumlahkan dengan $150\\text{ Liter}$.',
+                explanation: '$150\\text{ Liter} + 250\\text{ Liter} = 400\\text{ Liter}$.'
+            },
+            {
+                id: 24, category: 'konversi', subtag: 'Konversi Cair • Soal Cerita',
+                prompt: 'Siti menyiapkan $6$ botol sirup, masing-masing berisi $500\\text{ ml}$. Berapa $\\text{Liter}$ seluruh sirup yang disiapkan Siti?',
+                unit: 'Liter', answer: 3,
+                hint: 'Kalikan $6 \\times 500\\text{ ml} = 3.000\\text{ ml}$, lalu ubah ke $\\text{Liter}$ ($\\div 1.000$).',
+                explanation: '$6 \\times 500\\text{ ml} = 3.000\\text{ ml} = 3\\text{ Liter}$.'
+            },
+            {
+                id: 25, category: 'konversi', subtag: 'Konversi Padat • Soal Cerita',
+                prompt: 'Sebuah truk mengangkut pasir sebanyak $3,5\\text{ m}^3$. Berapa $\\text{dm}^3$ volume pasir yang diangkut truk tersebut?',
+                unit: 'dm³', answer: 3500,
+                hint: 'Dari $\\text{m}^3$ ke $\\text{dm}^3$ turun $1$ tangga kubik ($\\times 1.000$).',
+                explanation: '$3,5\\text{ m}^3 = 3,5 \\times 1.000\\text{ dm}^3 = 3.500\\text{ dm}^3$.'
+            },
+            {
+                id: 26, category: 'konversi', subtag: 'Konversi Padat • Soal Cerita',
+                prompt: 'Tukang kayu memotong balok kayu hingga menghasilkan potongan berukuran total $8.000\\text{ cm}^3$. Berapa $\\text{dm}^3$ volume potongan kayu tersebut?',
+                unit: 'dm³', answer: 8,
+                hint: 'Dari $\\text{cm}^3$ ke $\\text{dm}^3$ naik $1$ tangga kubik ($\\div 1.000$).',
+                explanation: '$8.000\\text{ cm}^3 = 8.000 \\div 1.000\\text{ dm}^3 = 8\\text{ dm}^3$.'
+            },
+            {
+                id: 27, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Cerita',
+                prompt: 'Bak penampungan air berbentuk kubus berkapasitas $1,5\\text{ m}^3$. Berapa $\\text{Liter}$ air yang dapat ditampung bak tersebut jika terisi penuh?',
+                unit: 'Liter', answer: 1500,
+                hint: '$1\\text{ m}^3 = 1.000\\text{ Liter}$. Kalikan $1,5 \\times 1.000$.',
+                explanation: '$1,5\\text{ m}^3 = 1,5 \\times 1.000\\text{ Liter} = 1.500\\text{ Liter}$.'
+            },
+            {
+                id: 28, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Cerita',
+                prompt: 'Sebuah gelas ukur menunjukkan volume air sebanyak $750\\text{ ml}$. Berapa $\\text{cm}^3$ volume air tersebut?',
+                unit: 'cm³', answer: 750,
+                hint: 'Ingat kesetaraan $1\\text{ ml} = 1\\text{ cm}^3$.',
+                explanation: '$750\\text{ ml} = 750\\text{ cm}^3$.'
+            },
+            {
+                id: 29, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Cerita',
+                prompt: 'Ember pertama berisi $12\\text{ dm}^3$ air dan ember kedua berisi $8\\text{ Liter}$ air. Berapa $\\text{Liter}$ jumlah air di kedua ember?',
+                unit: 'Liter', answer: 20,
+                hint: '$12\\text{ dm}^3 = 12\\text{ Liter}$. Jumlahkan dengan $8\\text{ Liter}$.',
+                explanation: '$12\\text{ Liter} + 8\\text{ Liter} = 20\\text{ Liter}$.'
+            },
+            {
+                id: 30, category: 'konversi', subtag: 'Jembatan Cair-Padat • Soal Cerita',
+                prompt: 'Sebuah tandon berisi $2.500\\text{ Liter}$ air. Air digunakan untuk menyiram tanaman sebanyak $700\\text{ dm}^3$. Berapa $\\text{Liter}$ sisa air di tandon?',
+                unit: 'Liter', answer: 1800,
+                hint: '$700\\text{ dm}^3 = 700\\text{ Liter}$. Kurangkan $2.500\\text{ Liter} - 700\\text{ Liter}$.',
+                explanation: '$2.500\\text{ Liter} - 700\\text{ Liter} = 1.800\\text{ Liter}$.'
+            },
+
+            // ===============================================================
+            // BAGIAN 2: VOLUME KUBUS, BALOK & PANJANG RUSUK/SISI (SOAL 31 - 60)
+            // ===============================================================
+            {
+                id: 31, category: 'bangun', subtag: 'Kubus Satuan', visual: 'cube_2',
+                prompt: 'Perhatikan gambar kubus satuan ($2 \\times 2 \\times 2$) di atas! Berapa banyak kubus satuan penyusunnya?',
+                unit: 'kubus satuan', answer: 8,
+                hint: 'Lapis bawah ada $2 \\times 2 = 4$ kubus satuan, dan ada $2$ lapis ke atas.',
+                explanation: '$2 \\times 2 \\times 2 = 8$ kubus satuan.'
+            },
+            {
+                id: 32, category: 'bangun', subtag: 'Kubus Satuan', visual: 'cube_3',
+                prompt: 'Perhatikan gambar kubus satuan ($3 \\times 3 \\times 3$) di atas! Berapa volume bangun tersebut dalam kubus satuan?',
+                unit: 'kubus satuan', answer: 27,
+                hint: 'Tiap rusuk terdiri dari $3$ kubus satuan. Hitung $3 \\times 3 \\times 3$.',
+                explanation: '$3 \\times 3 \\times 3 = 27$ kubus satuan.'
+            },
+            {
+                id: 33, category: 'bangun', subtag: 'Balok Satuan', visual: 'box_322',
+                prompt: 'Perhatikan gambar balok satuan dengan panjang $3$, lebar $2$, dan tinggi $2$ di atas! Berapa kubus satuan seluruhnya?',
+                unit: 'kubus satuan', answer: 12,
+                hint: 'Alasnya $3 \\times 2 = 6$ kubus satuan, lalu ditumpuk $2$ lapis tinggi.',
+                explanation: '$3 \\times 2 \\times 2 = 12$ kubus satuan.'
+            },
+            {
+                id: 34, category: 'bangun', subtag: 'Balok Satuan', visual: 'box_421',
+                prompt: 'Perhatikan gambar susunan kubus satuan ($4$ ke samping, $2$ ke belakang, $1$ tinggi) di atas! Berapa banyak kubus satuan yang menyusun bangun tersebut?',
+                unit: 'kubus satuan', answer: 8,
+                hint: 'Kalikan panjang $\\times$ lebar $\\times$ tinggi: $4 \\times 2 \\times 1$.',
+                explanation: '$4 \\times 2 \\times 1 = 8$ kubus satuan.'
+            },
+            {
+                id: 35, category: 'bangun', subtag: 'Kubus Satuan', visual: 'cube_4',
+                prompt: 'Beni menyusun kubus satuan menjadi sebuah kubus besar dengan panjang rusuk $4$ kubus satuan. Berapa jumlah kubus satuan yang dipakai Beni?',
+                unit: 'kubus satuan', answer: 64,
+                hint: 'Gunakan rumus kubus: $4 \\times 4 \\times 4$.',
+                explanation: '$4 \\times 4 \\times 4 = 64$ kubus satuan.'
+            },
+            {
+                id: 36, category: 'bangun', subtag: 'Rumus Volume Kubus',
+                prompt: 'Sebuah kubus memiliki panjang rusuk $s = 5\\text{ cm}$. Berapa volume kubus tersebut?',
+                unit: 'cm³', answer: 125,
+                hint: 'Rumus volume kubus adalah $V = s \\times s \\times s$. Hitung $5 \\times 5 \\times 5$.',
+                explanation: '$V = 5 \\times 5 \\times 5 = 125\\text{ cm}^3$.'
+            },
+            {
+                id: 37, category: 'bangun', subtag: 'Rumus Volume Kubus',
+                prompt: 'Hitunglah volume sebuah kubus yang panjang sisinya $8\\text{ cm}$!',
+                unit: 'cm³', answer: 512,
+                hint: 'Hitung $8 \\times 8 = 64$, lalu kalikan lagi dengan $8$.',
+                explanation: '$V = 8 \\times 8 \\times 8 = 512\\text{ cm}^3$.'
+            },
+            {
+                id: 38, category: 'bangun', subtag: 'Rumus Volume Kubus',
+                prompt: 'Sebuah kotak berbentuk kubus memiliki panjang rusuk $10\\text{ cm}$. Berapa $\\text{cm}^3$ volumenya?',
+                unit: 'cm³', answer: 1000,
+                hint: 'Hitung $10 \\times 10 \\times 10$.',
+                explanation: '$V = 10 \\times 10 \\times 10 = 1.000\\text{ cm}^3$.'
+            },
+            {
+                id: 39, category: 'bangun', subtag: 'Rumus Volume Kubus',
+                prompt: 'Sebuah bak mandi berbentuk kubus memiliki panjang rusuk $6\\text{ dm}$. Berapa $\\text{dm}^3$ volumenya?',
+                unit: 'dm³', answer: 216,
+                hint: 'Hitung $6 \\times 6 = 36$, lalu kalikan lagi dengan $6$.',
+                explanation: '$V = 6 \\times 6 \\times 6 = 216\\text{ dm}^3$.'
+            },
+            {
+                id: 40, category: 'bangun', subtag: 'Rumus Volume Kubus',
+                prompt: 'Sebuah kubus kecil memiliki panjang rusuk $7\\text{ cm}$. Berapa volume kubus tersebut?',
+                unit: 'cm³', answer: 343,
+                hint: 'Hitung $7 \\times 7 = 49$, lalu kalikan dengan $7$.',
+                explanation: '$V = 7 \\times 7 \\times 7 = 343\\text{ cm}^3$.'
+            },
+            {
+                id: 41, category: 'bangun', subtag: 'Rumus Volume Balok',
+                prompt: 'Sebuah balok memiliki panjang $6\\text{ cm}$, lebar $4\\text{ cm}$, dan tinggi $3\\text{ cm}$. Berapa volumenya?',
+                unit: 'cm³', answer: 72,
+                hint: 'Rumus volume balok: $V = p \\times l \\times t$. Hitung $6 \\times 4 \\times 3$.',
+                explanation: '$V = 6 \\times 4 \\times 3 = 72\\text{ cm}^3$.'
+            },
+            {
+                id: 42, category: 'bangun', subtag: 'Rumus Volume Balok',
+                prompt: 'Hitunglah volume balok dengan panjang $10\\text{ cm}$, lebar $5\\text{ cm}$, dan tinggi $4\\text{ cm}$!',
+                unit: 'cm³', answer: 200,
+                hint: 'Kalikan $10 \\times 5 = 50$, lalu kalikan dengan $4$.',
+                explanation: '$V = 10 \\times 5 \\times 4 = 200\\text{ cm}^3$.'
+            },
+            {
+                id: 43, category: 'bangun', subtag: 'Rumus Volume Balok',
+                prompt: 'Sebuah balok berukuran panjang $12\\text{ cm}$, lebar $3\\text{ cm}$, dan tinggi $5\\text{ cm}$. Berapa $\\text{cm}^3$ volumenya?',
+                unit: 'cm³', answer: 180,
+                hint: 'Hitung $12 \\times 3 = 36$, lalu kalikan dengan $5$.',
+                explanation: '$V = 12 \\times 3 \\times 5 = 180\\text{ cm}^3$.'
+            },
+            {
+                id: 44, category: 'bangun', subtag: 'Rumus Volume Balok',
+                prompt: 'Sebuah kotak sepatu berbentuk balok memiliki panjang $8\\text{ dm}$, lebar $5\\text{ dm}$, dan tinggi $4\\text{ dm}$. Berapa $\\text{dm}^3$ volumenya?',
+                unit: 'dm³', answer: 160,
+                hint: 'Kalikan $8 \\times 5 = 40$, lalu kalikan dengan $4$.',
+                explanation: '$V = 8 \\times 5 \\times 4 = 160\\text{ dm}^3$.'
+            },
+            {
+                id: 45, category: 'bangun', subtag: 'Rumus Volume Balok',
+                prompt: 'Sebuah balok kayu berukuran panjang $15\\text{ cm}$, lebar $4\\text{ cm}$, dan tinggi $2\\text{ cm}$. Berapa volume balok kayu tersebut?',
+                unit: 'cm³', answer: 120,
+                hint: 'Hitung $15 \\times 4 = 60$, lalu kalikan dengan $2$.',
+                explanation: '$V = 15 \\times 4 \\times 2 = 120\\text{ cm}^3$.'
+            },
+            {
+                id: 46, category: 'bangun', subtag: 'Penerapan Volume',
+                prompt: 'Sebuah akuarium berbentuk balok berukuran $40\\text{ cm} \\times 20\\text{ cm} \\times 25\\text{ cm}$. Jika diisi air penuh, berapa $\\text{Liter}$ air yang dibutuhkan?',
+                unit: 'Liter', answer: 20,
+                hint: 'Hitung dulu volumenya: $40 \\times 20 \\times 25 = 20.000\\text{ cm}^3 = 20.000\\text{ ml}$, lalu ubah ke $\\text{Liter}$ ($\\div 1.000$).',
+                explanation: '$V = 40 \\times 20 \\times 25 = 20.000\\text{ cm}^3 = 20.000\\text{ ml} = 20\\text{ Liter}$.'
+            },
+            {
+                id: 47, category: 'bangun', subtag: 'Penerapan Volume',
+                prompt: 'Bak air berbentuk kubus memiliki panjang rusuk $10\\text{ dm}$. Berapa $\\text{Liter}$ air yang dapat ditampung bak tersebut sampai penuh?',
+                unit: 'Liter', answer: 1000,
+                hint: 'Volume kubus $= 10 \\times 10 \\times 10 = 1.000\\text{ dm}^3$. Ingat $1\\text{ dm}^3 = 1\\text{ Liter}$.',
+                explanation: '$V = 10^3 = 1.000\\text{ dm}^3 = 1.000\\text{ Liter}$.'
+            },
+            {
+                id: 48, category: 'bangun', subtag: 'Penerapan Volume',
+                prompt: 'Sebuah kardus berbentuk balok berukuran $30\\text{ cm} \\times 20\\text{ cm} \\times 10\\text{ cm}$. Di dalamnya dimasukkan kubus-kubus kecil berukuran $5\\text{ cm} \\times 5\\text{ cm} \\times 5\\text{ cm}$. Berapa paling banyak kubus kecil yang muat?',
+                unit: 'kubus', answer: 48,
+                hint: 'Volume kardus $= 30 \\times 20 \\times 10 = 6.000\\text{ cm}^3$. Volume kubus kecil $= 5 \\times 5 \\times 5 = 125\\text{ cm}^3$. Bagi keduanya!',
+                explanation: '$6.000 \\div 125 = 48\\text{ kubus kecil}$.'
+            },
+            {
+                id: 49, category: 'bangun', subtag: 'Penerapan Volume',
+                prompt: 'Sebuah kolam ikan berbentuk balok memiliki panjang $5\\text{ m}$, lebar $2\\text{ m}$, dan kedalaman $1\\text{ m}$. Berapa $\\text{Liter}$ volume air jika kolam diisi penuh?',
+                unit: 'Liter', answer: 10000,
+                hint: 'Hitung volume dalam $\\text{m}^3$: $5 \\times 2 \\times 1 = 10\\text{ m}^3$. Lalu ubah ke $\\text{Liter}$ ($1\\text{ m}^3 = 1.000\\text{ Liter}$).',
+                explanation: '$V = 5 \\times 2 \\times 1 = 10\\text{ m}^3 = 10.000\\text{ Liter}$.'
+            },
+            {
+                id: 50, category: 'bangun', subtag: 'Penerapan Volume',
+                prompt: 'Sebuah akuarium balok berukuran $50\\text{ cm} \\times 30\\text{ cm} \\times 20\\text{ cm}$ baru terisi air setengahnya ($\\frac{1}{2}$ bagian). Berapa $\\text{Liter}$ volume air di dalamnya?',
+                unit: 'Liter', answer: 15,
+                hint: 'Volume penuh $= 50 \\times 30 \\times 20 = 30.000\\text{ cm}^3 = 30\\text{ Liter}$. Setengahnya adalah $30 \\div 2$.',
+                explanation: '$\\frac{1}{2} \\times 30\\text{ Liter} = 15\\text{ Liter}$.'
+            },
+            {
+                id: 51, category: 'bangun', subtag: 'Menentukan Panjang Rusuk/Sisi Kubus',
+                prompt: 'Sebuah kubus memiliki volume $27\\text{ cm}^3$. Berapa panjang rusuk kubus tersebut?',
+                unit: 'cm', answer: 3,
+                hint: 'Cari bilangan yang jika dikalikan tiga kali ($s \\times s \\times s$) hasilnya $27$.',
+                explanation: 'Karena $3 \\times 3 \\times 3 = 27$, maka panjang rusuknya $3\\text{ cm}$.'
+            },
+            {
+                id: 52, category: 'bangun', subtag: 'Menentukan Panjang Rusuk/Sisi Kubus',
+                prompt: 'Volume sebuah kotak kubus adalah $64\\text{ cm}^3$. Berapa panjang sisi kotak tersebut?',
+                unit: 'cm', answer: 4,
+                hint: 'Bilangan berapa yang pangkat tiga-nya sama dengan $64$? Coba $4 \\times 4 \\times 4$.',
+                explanation: 'Karena $4 \\times 4 \\times 4 = 64$, maka panjang sisinya $4\\text{ cm}$.'
+            },
+            {
+                id: 53, category: 'bangun', subtag: 'Menentukan Panjang Rusuk/Sisi Kubus',
+                prompt: 'Sebuah celengan berbentuk kubus bervolume $125\\text{ cm}^3$. Berapa panjang rusuk celengan tersebut?',
+                unit: 'cm', answer: 5,
+                hint: 'Cari bilangan $s$ sehingga $s \\times s \\times s = 125$.',
+                explanation: 'Karena $5 \\times 5 \\times 5 = 125$, maka panjang rusuknya $5\\text{ cm}$.'
+            },
+            {
+                id: 54, category: 'bangun', subtag: 'Menentukan Panjang Rusuk/Sisi Kubus',
+                prompt: 'Sebuah kubus memiliki volume $216\\text{ dm}^3$. Berapa panjang rusuk kubus tersebut?',
+                unit: 'dm', answer: 6,
+                hint: 'Coba kalikan $6 \\times 6 \\times 6$.',
+                explanation: 'Karena $6 \\times 6 \\times 6 = 216$, maka panjang rusuknya $6\\text{ dm}$.'
+            },
+            {
+                id: 55, category: 'bangun', subtag: 'Menentukan Panjang Rusuk/Sisi Kubus',
+                prompt: 'Volume sebuah kubus adalah $512\\text{ cm}^3$. Berapa panjang rusuk kubus tersebut?',
+                unit: 'cm', answer: 8,
+                hint: 'Coba kalikan $8 \\times 8 \\times 8$.',
+                explanation: 'Karena $8 \\times 8 \\times 8 = 512$, maka panjang rusuknya $8\\text{ cm}$.'
+            },
+            {
+                id: 56, category: 'bangun', subtag: 'Menentukan Panjang Rusuk/Sisi Kubus',
+                prompt: 'Sebuah bak berbentuk kubus bervolume $1.000\\text{ dm}^3$. Berapa panjang sisi bak tersebut?',
+                unit: 'dm', answer: 10,
+                hint: 'Bilangan berapa yang jika dikalikan tiga kali hasilnya $1.000$?',
+                explanation: 'Karena $10 \\times 10 \\times 10 = 1.000$, maka panjang sisinya $10\\text{ dm}$.'
+            },
+            {
+                id: 57, category: 'bangun', subtag: 'Menentukan Rusuk/Sisi Balok',
+                prompt: 'Sebuah balok memiliki volume $120\\text{ cm}^3$, panjang $6\\text{ cm}$, dan lebar $4\\text{ cm}$. Berapa tinggi balok tersebut?',
+                unit: 'cm', answer: 5,
+                hint: 'Gunakan $t = V \\div (p \\times l)$. Hitung dulu $6 \\times 4 = 24$, lalu $120 \\div 24$.',
+                explanation: '$t = 120 \\div (6 \\times 4) = 120 \\div 24 = 5\\text{ cm}$.'
+            },
+            {
+                id: 58, category: 'bangun', subtag: 'Menentukan Rusuk/Sisi Balok',
+                prompt: 'Sebuah balok bervolume $180\\text{ cm}^3$, lebar $5\\text{ cm}$, dan tinggi $4\\text{ cm}$. Berapa panjang balok tersebut?',
+                unit: 'cm', answer: 9,
+                hint: 'Gunakan $p = V \\div (l \\times t)$. Hitung $5 \\times 4 = 20$, lalu $180 \\div 20$.',
+                explanation: '$p = 180 \\div (5 \\times 4) = 180 \\div 20 = 9\\text{ cm}$.'
+            },
+            {
+                id: 59, category: 'bangun', subtag: 'Menentukan Rusuk/Sisi Balok',
+                prompt: 'Sebuah balok memiliki volume $144\\text{ cm}^3$, panjang $8\\text{ cm}$, dan tinggi $3\\text{ cm}$. Berapa lebar balok tersebut?',
+                unit: 'cm', answer: 6,
+                hint: 'Gunakan $l = V \\div (p \\times t)$. Hitung $8 \\times 3 = 24$, lalu $144 \\div 24$.',
+                explanation: '$l = 144 \\div (8 \\times 3) = 144 \\div 24 = 6\\text{ cm}$.'
+            },
+            {
+                id: 60, category: 'bangun', subtag: 'Cerita Rusuk Kubus & Liter',
+                prompt: 'Sebuah bak mandi kubus dapat menampung tepat $343\\text{ Liter}$ air. Berapa $\\text{dm}$ panjang rusuk bak mandi tersebut?',
+                unit: 'dm', answer: 7,
+                hint: '$343\\text{ Liter} = 343\\text{ dm}^3$. Cari bilangan $s$ sehingga $s \\times s \\times s = 343$.',
+                explanation: '$343\\text{ Liter} = 343\\text{ dm}^3$. Karena $7 \\times 7 \\times 7 = 343$, rusuknya $7\\text{ dm}$.'
+            }
+        ];
+
+        /**
+         * State aplikasi yang tersimpan ke localStorage dan ikut disinkronkan saat perubahan input/jawaban.
+         */
+        let state = {
+            activeCategory: 'konversi',
+            currentQuestionId: 1,
+            answers: {} // { [questionId]: { rawInput: string, status: 'correct' | 'wrong' | null } }
+        };
+
+        /**
+         * Memuat state dari localStorage secara aman (termasuk jika browser/lingkungan membatasi storage).
+         */
+        function loadSavedState() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        if (parsed.activeCategory === 'konversi' || parsed.activeCategory === 'bangun') {
+                            state.activeCategory = parsed.activeCategory;
+                        }
+                        if (typeof parsed.currentQuestionId === 'number') {
+                            const found = QUESTIONS.find(q => q.id === parsed.currentQuestionId);
+                            if (found) state.currentQuestionId = found.id;
+                        }
+                        if (parsed.answers && typeof parsed.answers === 'object') {
+                            state.answers = parsed.answers;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Tidak dapat membaca penyimpanan lokal:', err);
+            }
+        }
+
+        /**
+         * Menyimpan state ke localStorage setiap kali ada perubahan.
+         */
+        function saveStateToStorage(customLabel) {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const ind = document.getElementById('save-indicator');
+                if (ind) {
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    ind.textContent = customLabel || `💾 Tersimpan otomatis pukul ${timeStr} (aman saat reload/jaringan putus).`;
+                }
+            } catch (err) {
+                console.warn('Gagal menyimpan ke penyimpanan lokal:', err);
+            }
+        }
+
+        /**
+         * Memperbarui indikator status jaringan (online / offline).
+         */
+        function updateNetworkStatus() {
+            const pill = document.getElementById('net-status-pill');
+            const dot = document.getElementById('net-dot');
+            const text = document.getElementById('net-text');
+            const isOnline = navigator.onLine;
+
+            if (isOnline) {
+                pill.className = 'inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                text.textContent = 'Online • Tersimpan Otomatis';
+            } else {
+                pill.className = 'inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-amber-300';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                text.textContent = 'Jaringan Putus • Mode Lokal Aman';
+            }
+        }
+
+        /**
+         * Merender ekspresi matematika dengan KaTeX.
+         */
+        function renderAllMath(el = document.body) {
+            try {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(el, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (err) {
+                console.error('KaTeX render error:', err);
+            }
+        }
+
+        /**
+         * Menghasilkan ilustrasi SVG isometrik untuk soal kubus/balok satuan (31-34).
+         */
+        function renderVisualSvg(type) {
+            if (type === 'cube_2') {
+                return `
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3 flex flex-col items-center">
+                    <span class="text-[11px] font-extrabold text-amber-900 bg-amber-200/80 px-2.5 py-0.5 rounded-full mb-2">Ilustrasi Kubus Satuan</span>
+                    <svg width="165" height="135" viewBox="0 0 180 145" class="iso-box" role="img" aria-label="Kubus satuan 2 kali 2 kali 2">
+                        <g transform="translate(68, 26)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(48, 36)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(88, 36)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(68, 46)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(68, 6)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(48, 16)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(88, 16)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                        <g transform="translate(68, 26)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.6"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/></g>
+                    </svg>
+                </div>`;
+            }
+            if (type === 'cube_3') {
+                return `
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-3 flex flex-col items-center">
+                    <span class="text-[11px] font-extrabold text-amber-900 bg-amber-200/80 px-2.5 py-0.5 rounded-full mb-2">Kubus Satuan (3 × 3 × 3)</span>
+                    <svg width="175" height="145" viewBox="0 0 190 155" class="iso-box" role="img" aria-label="Kubus satuan 3 kali 3 kali 3">
+                        <polygon points="95,18 152,46 95,74 38,46" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+                        <polygon points="38,46 95,74 95,130 38,102" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                        <polygon points="95,74 152,46 152,102 95,130" fill="#fb7185" stroke="#0f172a" stroke-width="2"/>
+                        <line x1="57" y1="37" x2="114" y2="65" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="76" y1="28" x2="133" y2="56" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="76" y1="65" x2="133" y2="37" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="57" y1="55" x2="114" y2="27" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="57" y1="55" x2="57" y2="111" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="76" y1="65" x2="76" y2="121" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="114" y1="65" x2="114" y2="121" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="133" y1="55" x2="133" y2="111" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="38" y1="65" x2="95" y2="93" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="38" y1="84" x2="95" y2="112" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="95" y1="93" x2="152" y2="65" stroke="#0f172a" stroke-width="1.4"/>
+                        <line x1="95" y1="112" x2="152" y2="84" stroke="#0f172a" stroke-width="1.4"/>
+                    </svg>
+                </div>`;
+            }
+            if (type === 'box_322') {
+                return `
+                <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-3 flex flex-col items-center">
+                    <span class="text-[11px] font-extrabold text-emerald-900 bg-emerald-200/80 px-2.5 py-0.5 rounded-full mb-2">Balok Satuan (p=3, l=2, t=2)</span>
+                    <svg width="195" height="135" viewBox="0 0 210 145" class="iso-box" role="img" aria-label="Balok satuan 3 kali 2 kali 2">
+                        <g transform="translate(75, 24)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(95, 34)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(115, 44)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(55, 34)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(75, 44)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(95, 54)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(75, 4)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(95, 14)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(115, 24)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(55, 14)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(75, 24)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(95, 34)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/></g>
+                    </svg>
+                </div>`;
+            }
+            if (type === 'box_421') {
+                return `
+                <div class="bg-sky-50/80 border-2 border-sky-200 rounded-2xl p-3 flex flex-col items-center">
+                    <span class="text-[11px] font-extrabold text-sky-900 bg-sky-200/80 px-2.5 py-0.5 rounded-full mb-2">Balok Satuan (p=4, l=2, t=1)</span>
+                    <svg width="195" height="110" viewBox="0 0 210 120" class="iso-box" role="img" aria-label="Balok satuan 4 kali 2 kali 1">
+                        <g transform="translate(72, 16)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(92, 26)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(112, 36)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(132, 46)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(52, 26)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(72, 36)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(92, 46)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                        <g transform="translate(112, 56)"><polygon points="20,0 40,10 20,20 0,10" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/><polygon points="0,10 20,20 20,40 0,30" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/><polygon points="20,20 40,10 40,30 20,40" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/></g>
+                    </svg>
+                </div>`;
+            }
+            if (type === 'cube_4') {
+                return `
+                <div class="bg-violet-50/80 border-2 border-violet-200 rounded-2xl p-3 flex flex-col items-center">
+                    <span class="text-[11px] font-extrabold text-violet-900 bg-violet-200/80 px-2.5 py-0.5 rounded-full mb-2">Rusuk = 4 Kubus Satuan</span>
+                    <svg width="160" height="130" viewBox="0 0 175 140" class="iso-box" role="img" aria-label="Kubus dengan rusuk 4 satuan">
+                        <polygon points="88,16 140,42 88,68 36,42" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+                        <polygon points="36,42 88,68 88,120 36,94" fill="#a78bfa" stroke="#0f172a" stroke-width="2"/>
+                        <polygon points="88,68 140,42 140,94 88,120" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                        <text x="26" y="114" fill="#4c1d95" font-size="11" font-weight="800">s = 4</text>
+                    </svg>
+                </div>`;
+            }
+            return '';
+        }
+
+        /**
+         * Berpindah antar Tab 1 (Soal 1-30) dan Tab 2 (Soal 31-60).
+         */
+        function switchCategoryTab(category) {
+            state.activeCategory = category;
+
+            const btnKonv = document.getElementById('tab-btn-konversi');
+            const btnBangun = document.getElementById('tab-btn-bangun');
+
+            if (category === 'konversi') {
+                btnKonv.className = 'flex-1 lg:flex-initial whitespace-nowrap px-3.5 py-2.5 rounded-xl font-extrabold transition-all bg-sky-500 text-white shadow-sm';
+                btnBangun.className = 'flex-1 lg:flex-initial whitespace-nowrap px-3.5 py-2.5 rounded-xl font-extrabold transition-all text-slate-700 hover:bg-white';
+                if (state.currentQuestionId > 30) {
+                    state.currentQuestionId = 1;
+                }
+            } else {
+                btnBangun.className = 'flex-1 lg:flex-initial whitespace-nowrap px-3.5 py-2.5 rounded-xl font-extrabold transition-all bg-emerald-500 text-white shadow-sm';
+                btnKonv.className = 'flex-1 lg:flex-initial whitespace-nowrap px-3.5 py-2.5 rounded-xl font-extrabold transition-all text-slate-700 hover:bg-white';
+                if (state.currentQuestionId <= 30) {
+                    state.currentQuestionId = 31;
+                }
+            }
+
+            saveStateToStorage();
+            renderAll();
+        }
+
+        /**
+         * Memilih nomor soal tertentu.
+         */
+        function goToQuestion(questionId) {
+            const q = QUESTIONS.find(item => item.id === questionId);
+            if (!q) return;
+            state.activeCategory = q.category;
+            state.currentQuestionId = q.id;
+            saveStateToStorage();
+            renderAll();
+        }
+
+        /**
+         * Mengurai input angka siswa (mendukung koma desimal Indonesia seperti "4,5" atau titik "4.5").
+         */
+        function parseNumericInput(rawStr) {
+            if (typeof rawStr !== 'string') return NaN;
+            const cleaned = rawStr.trim().replace(/\s+/g, '').replace(',', '.');
+            if (cleaned === '') return NaN;
+            return Number(cleaned);
+        }
+
+        /**
+         * Menyimpan ketikan sementara pada input esai agar tidak hilang saat reload/putus jaringan.
+         */
+        function handleDraftInput(questionId, value) {
+            if (!state.answers[questionId]) {
+                state.answers[questionId] = { rawInput: value, status: null };
+            } else {
+                state.answers[questionId].rawInput = value;
+                // Jika siswa mengubah jawaban setelah sebelumnya diperiksa, reset status hingga diperiksa lagi
+                state.answers[questionId].status = null;
+            }
+            saveStateToStorage();
+            updateStatsAndNavOnly();
+        }
+
+        /**
+         * Memeriksa jawaban esai soal aktif dan menampilkan umpan balik Benar / Salah secara langsung.
+         */
+        function checkEssayAnswer(questionId) {
+            const q = QUESTIONS.find(item => item.id === questionId);
+            if (!q) return;
+
+            const inputEl = document.getElementById(`essay-input-${questionId}`);
+            const rawVal = inputEl ? inputEl.value : (state.answers[questionId]?.rawInput || '');
+            const parsedNum = parseNumericInput(rawVal);
+
+            const fbBox = document.getElementById(`instant-feedback-${questionId}`);
+            if (!fbBox) return;
+
+            if (isNaN(parsedNum)) {
+                fbBox.className = 'p-4 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-950 text-xs md:text-sm font-bold fade-in';
+                fbBox.innerHTML = '⚠️ Silakan ketikkan jawaban angkanya terlebih dahulu (misalnya: <span class="underline">4000</span> atau <span class="underline">4,5</span>).';
+                return;
+            }
+
+            const isCorrect = Math.abs(parsedNum - q.answer) < 1e-9;
+            state.answers[questionId] = {
+                rawInput: rawVal,
+                status: isCorrect ? 'correct' : 'wrong'
+            };
+
+            saveStateToStorage();
+            renderQuestionStage();
+            updateStatsAndNavOnly();
+        }
+
+        /**
+         * Menampilkan atau menyembunyikan petunjuk pengerjaan pada soal aktif.
+         */
+        function toggleHintBox(questionId) {
+            const hintEl = document.getElementById(`hint-box-${questionId}`);
+            if (hintEl) {
+                hintEl.classList.toggle('hidden');
+                renderAllMath(hintEl);
+            }
+        }
+
+        /**
+         * Merender grid 30 tombol nomor soal sesuai tab kategori yang aktif.
+         */
+        function renderNumberGrid() {
+            const grid = document.getElementById('number-grid');
+            const titleEl = document.getElementById('nav-section-title');
+            const descEl = document.getElementById('nav-section-desc');
+
+            const filtered = QUESTIONS.filter(q => q.category === state.activeCategory);
+
+            if (state.activeCategory === 'konversi') {
+                titleEl.textContent = 'Navigasi Soal Konversi Satuan Volume (Soal 1–30)';
+                descEl.textContent = 'Mencakup konversi satuan cair (Liter), satuan padat (kubik), jembatan penghubung, soal langsung & cerita.';
+            } else {
+                titleEl.textContent = 'Navigasi Soal Volume Kubus, Balok & Panjang Rusuk/Sisi (Soal 31–60)';
+                descEl.textContent = 'Mencakup kubus satuan, rumus volume kubus & balok, penerapan cerita, serta menentukan panjang rusuk/sisi.';
+            }
+
+            grid.innerHTML = filtered.map(q => {
+                const ansObj = state.answers[q.id];
+                const status = ansObj?.status || null;
+                const isCurrent = q.id === state.currentQuestionId;
+
+                let btnClass = 'bg-sky-50 text-sky-900 border-sky-200 hover:border-sky-400';
+                if (status === 'correct') {
+                    btnClass = 'bg-emerald-100 text-emerald-900 border-emerald-400 hover:bg-emerald-200';
+                } else if (status === 'wrong') {
+                    btnClass = 'bg-rose-100 text-rose-900 border-rose-400 hover:bg-rose-200';
+                }
+
+                const ringClass = isCurrent ? 'ring-3 ring-amber-400 border-amber-500 scale-105 font-extrabold shadow-sm' : 'font-bold';
+
+                return `
+                    <button
+                        type="button"
+                        onclick="goToQuestion(${q.id})"
+                        aria-label="Soal nomor ${q.id}"
+                        class="h-10 rounded-xl border-2 text-xs transition-all flex items-center justify-center ${btnClass} ${ringClass}"
+                    >
+                        ${q.id}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Merender kartu soal esai aktif beserta kotak input, umpan balik langsung, dan navigasi sebelumnya/berikutnya.
+         */
+        function renderQuestionStage() {
+            const stage = document.getElementById('question-stage');
+            const q = QUESTIONS.find(item => item.id === state.currentQuestionId) || QUESTIONS[0];
+            const ansObj = state.answers[q.id] || { rawInput: '', status: null };
+
+            let badgeColor = q.category === 'konversi'
+                ? 'bg-sky-100 text-sky-800 border-sky-200'
+                : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+
+            let statusPill = '<span class="bg-slate-100 text-slate-600 text-xs font-extrabold px-3 py-1 rounded-full">Belum Diperiksa</span>';
+            if (ansObj.status === 'correct') {
+                statusPill = '<span class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full">✓ Benar</span>';
+            } else if (ansObj.status === 'wrong') {
+                statusPill = '<span class="bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold px-3 py-1 rounded-full">✕ Salah</span>';
+            }
+
+            let feedbackHtml = '';
+            if (ansObj.status === 'correct') {
+                feedbackHtml = `
+                    <div id="instant-feedback-${q.id}" class="p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 space-y-1 fade-in">
+                        <div class="text-sm md:text-base font-extrabold text-emerald-700">🎉 BENAR! Jawaban kamu tepat.</div>
+                        <p class="text-xs md:text-sm font-semibold text-emerald-900">Pembahasan: ${q.explanation}</p>
+                    </div>
+                `;
+            } else if (ansObj.status === 'wrong') {
+                feedbackHtml = `
+                    <div id="instant-feedback-${q.id}" class="p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-950 space-y-1 fade-in">
+                        <div class="text-sm md:text-base font-extrabold text-rose-700">❌ SALAH. Silakan coba hitung ulang jawaban kamu.</div>
+                    </div>
+                `;
+            } else {
+                feedbackHtml = `<div id="instant-feedback-${q.id}" class="hidden"></div>`;
+            }
+
+            const visualHtml = q.visual ? renderVisualSvg(q.visual) : '';
+            const prevDisabled = q.id <= 1;
+            const nextDisabled = q.id >= QUESTIONS.length;
+
+            stage.innerHTML = `
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3.5 py-1 rounded-full shadow-2xs">
+                            Soal Nomor ${q.id} dari 60
+                        </span>
+                        <span class="border text-xs font-extrabold px-3 py-1 rounded-full ${badgeColor}">
+                            ${q.subtag}
+                        </span>
+                    </div>
+                    ${statusPill}
+                </div>
+
+                <div class="grid grid-cols-1 ${q.visual ? 'md:grid-cols-12' : ''} gap-6 items-center">
+                    ${q.visual ? `<div class="md:col-span-4">${visualHtml}</div>` : ''}
+                    <div class="${q.visual ? 'md:col-span-8' : 'w-full'} space-y-3">
+                        <p class="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 leading-relaxed">
+                            ${q.prompt}
+                        </p>
+                        <p class="text-xs text-slate-500 font-semibold">
+                            Tuliskan nilai jawabannya saja (boleh memakai koma atau titik untuk desimal). Satuan jawaban: <strong>${q.unit}</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form Jawaban Esai -->
+                <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 md:p-5 space-y-3">
+                    <label for="essay-input-${q.id}" class="block text-xs font-extrabold text-slate-800">
+                        Jawaban Esai Kamu (Soal #${q.id}):
+                    </label>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex-grow flex items-center bg-white rounded-2xl border-2 border-sky-300 focus-within:border-sky-500 px-4 py-2.5 shadow-2xs">
+                            <input
+                                id="essay-input-${q.id}"
+                                type="text"
+                                inputmode="decimal"
+                                autocomplete="off"
+                                value="${escapeHtmlAttr(ansObj.rawInput || '')}"
+                                oninput="handleDraftInput(${q.id}, this.value)"
+                                onkeydown="if(event.key === 'Enter'){ checkEssayAnswer(${q.id}); }"
+                                placeholder="Ketik jawaban angka di sini..."
+                                class="w-full bg-transparent text-base md:text-lg font-extrabold text-slate-900 focus:outline-none"
+                            />
+                            <span class="ml-3 text-xs md:text-sm font-extrabold text-sky-700 bg-sky-100 px-3 py-1 rounded-xl whitespace-nowrap">
+                                ${q.unit}
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="checkEssayAnswer(${q.id})"
+                            class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-3 rounded-2xl shadow-sm transition-all text-sm whitespace-nowrap"
+                        >
+                            ✓ Periksa Jawaban
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Umpan Balik Benar / Salah Langsung -->
+                ${feedbackHtml}
+
+                <!-- Navigasi Soal Sebelumnya & Berikutnya -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100 gap-3">
+                    <button
+                        type="button"
+                        ${prevDisabled ? 'disabled' : `onclick="goToQuestion(${q.id - 1})"`}
+                        class="px-4 py-2.5 rounded-2xl font-extrabold text-xs md:text-sm transition-all ${
+                            prevDisabled
+                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                : 'bg-sky-100 hover:bg-sky-200 text-sky-900'
+                        }"
+                    >
+                        ← Soal Sebelumnya
+                    </button>
+
+                    <span class="text-xs font-bold text-slate-500 hidden sm:inline">
+                        Gunakan tombol nomor di atas untuk lompat ke soal mana pun
+                    </span>
+
+                    <button
+                        type="button"
+                        ${nextDisabled ? 'disabled' : `onclick="goToQuestion(${q.id + 1})"`}
+                        class="px-4 py-2.5 rounded-2xl font-extrabold text-xs md:text-sm transition-all ${
+                            nextDisabled
+                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                : 'bg-sky-500 hover:bg-sky-600 text-white shadow-sm'
+                        }"
+                    >
+                        Soal Berikutnya →
+                    </button>
+                </div>
+            `;
+
+            renderAllMath(stage);
+        }
+
+        /**
+         * Menghindari karakter kutip merusak atribut HTML saat me-render nilai input tersimpan.
+         */
+        function escapeHtmlAttr(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        /**
+         * Memperbarui statistik skor, progres bar, pesan ringkasan, dan grid nomor soal.
+         */
+        function updateStatsAndNavOnly() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let checkedCount = 0;
+
+            QUESTIONS.forEach(q => {
+                const st = state.answers[q.id]?.status;
+                if (st === 'correct') {
+                    correctCount++;
+                    checkedCount++;
+                } else if (st === 'wrong') {
+                    wrongCount++;
+                    checkedCount++;
+                }
+            });
+
+            const totalQuestions = QUESTIONS.length;
+            const percent = Math.round((checkedCount / totalQuestions) * 100);
+            const score = Math.round((correctCount / totalQuestions) * 100);
+
+            document.getElementById('stat-answered').textContent = `${checkedCount} / ${totalQuestions}`;
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+            document.getElementById('stat-score').textContent = score;
+            document.getElementById('progress-percent').textContent = `${percent}% Diperiksa`;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+            const msgEl = document.getElementById('summary-message');
+            if (checkedCount === 0) {
+                msgEl.innerHTML = 'Kerjakan soal esai satu per satu atau pilih nomor soal di atas. Setiap kali kamu mengecek jawaban, status <strong>Benar</strong> atau <strong>Salah</strong> langsung muncul dan otomatis tersimpan.';
+            } else if (checkedCount === totalQuestions) {
+                msgEl.innerHTML = `🏆 Hebat! Semua <strong>60 soal</strong> telah diperiksa: <strong>${correctCount} Benar</strong> dan <strong>${wrongCount} Salah</strong> (Nilai sementara: <strong>${score}</strong>).`;
+            } else {
+                msgEl.innerHTML = `Kamu sudah memeriksa <strong>${checkedCount} dari 60 soal</strong> (<strong>${correctCount} Benar</strong>, <strong>${wrongCount} Salah</strong>). Lanjutkan semangat belajarmu!`;
+            }
+
+            renderNumberGrid();
+        }
+
+        /**
+         * Merender seluruh tampilan utama.
+         */
+        function renderAll() {
+            renderNumberGrid();
+            renderQuestionStage();
+            updateStatsAndNavOnly();
+        }
+
+        /**
+         * Menampilkan modal rekap status 60 soal.
+         */
+        function openReviewModal() {
+            const modal = document.getElementById('custom-modal');
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+            const actionsEl = document.getElementById('modal-actions');
+
+            titleEl.textContent = '📋 Rekap Jawaban 60 Soal Esai';
+
+            const rowsHtml = QUESTIONS.map(q => {
+                const ansObj = state.answers[q.id];
+                let statusLabel = '<span class="text-slate-500 font-bold">Belum diperiksa</span>';
+                if (ansObj?.status === 'correct') {
+                    statusLabel = '<span class="text-emerald-700 font-extrabold">✓ Benar</span>';
+                } else if (ansObj?.status === 'wrong') {
+                    statusLabel = '<span class="text-rose-700 font-extrabold">✕ Salah</span>';
+                }
+                const userVal = ansObj?.rawInput ? `${escapeHtmlAttr(ansObj.rawInput)} ${q.unit}` : '-';
+
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                        <button type="button" onclick="closeCustomModal(); goToQuestion(${q.id});" class="font-extrabold text-sky-700 hover:underline text-left">
+                            Soal #${q.id}
+                        </button>
+                        <span class="text-slate-700 font-semibold truncate max-w-[140px]">${userVal}</span>
+                        <span>${statusLabel}</span>
+                    </div>
+                `;
+            }).join('');
+
+            bodyEl.innerHTML = `
+                <p class="text-xs text-slate-600 mb-2">Klik nomor soal pada rekap untuk langsung menuju soal tersebut:</p>
+                <div class="space-y-1.5">${rowsHtml}</div>
+            `;
+
+            actionsEl.innerHTML = `
+                <button type="button" onclick="closeCustomModal()" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs">
+                    Tutup
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        /**
+         * Menampilkan modal konfirmasi reset semua jawaban (menggantikan window.confirm).
+         */
+        function requestResetQuiz() {
+            const modal = document.getElementById('custom-modal');
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+            const actionsEl = document.getElementById('modal-actions');
+
+            titleEl.textContent = '🔄 Reset Semua Jawaban?';
+            bodyEl.innerHTML = '<p>Apakah kamu yakin ingin menghapus semua jawaban dan skor dari 60 soal esai ini? Tindakan ini akan mengosongkan data tersimpan.</p>';
+            actionsEl.innerHTML = `
+                <button type="button" onclick="closeCustomModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2 rounded-xl text-xs">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmResetQuiz()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs">
+                    Ya, Hapus Semua
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        /**
+         * Menjalankan reset jawaban setelah dikonfirmasi lewat modal.
+         */
+        function confirmResetQuiz() {
+            state.answers = {};
+            state.currentQuestionId = state.activeCategory === 'konversi' ? 1 : 31;
+            try {
+                window.localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                console.warn('Gagal menghapus penyimpanan lokal:', err);
+            }
+            closeCustomModal();
+            renderAll();
+            saveStateToStorage('💾 Semua jawaban telah direset. Silakan mulai mengerjakan kembali.');
+        }
+
+        /**
+         * Menutup modal kustom.
+         */
+        function closeCustomModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // Event listener jaringan & inisialisasi halaman
+        window.addEventListener('online', updateNetworkStatus);
+        window.addEventListener('offline', updateNetworkStatus);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            updateNetworkStatus();
+            renderAll();
+            renderAllMath();
+        });
+    </script>
+</body>
+</html>
